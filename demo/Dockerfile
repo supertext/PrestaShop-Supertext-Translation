@@ -4,12 +4,12 @@
 # Everything persistent is in MySQL (DATABASE_URL), including app/config/parameters.php;
 # the container keeps no files between deploys. See docs/DEVELOPER.md -> Demo.
 
-FROM composer:2 AS module
+FROM composer:2@sha256:5b2137f112f939a92788ceb5e55f54859d9dbf467a44037cf7760bdda949f365 AS module
 COPY supertext /build/supertext
 RUN rm -rf /build/supertext/vendor \
  && composer dump-autoload --working-dir=/build/supertext --optimize --classmap-authoritative --no-dev
 
-FROM prestashop/prestashop:9
+FROM prestashop/prestashop:9@sha256:ad8ce05927bb28f5fb4da08a278dea43e10a1fed032e666baa27214303cfc8c9
 
 COPY --from=module /build/supertext /opt/demo/supertext
 COPY demo/setup.php demo/state.php demo/sample-content.json /opt/demo/
