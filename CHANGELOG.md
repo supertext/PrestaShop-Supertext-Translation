@@ -7,6 +7,7 @@ All notable changes to this project are documented here.
 ### Security
 
 - The *Translate with Supertext* page needs at least view access to the item's back-office tab (products, categories, CMS pages, …); before, any signed-in employee could open it and see the items' names.
+- After a bulk action without a selection, the module only returns to the previous page if it is a page of the same back office; otherwise it opens the product list.
 
 ## 1.1.0 — 2026-11-26
 

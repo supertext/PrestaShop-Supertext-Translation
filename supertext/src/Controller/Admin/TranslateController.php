@@ -39,7 +39,8 @@ class TranslateController extends FrameworkBundleAdminController
             if ($selection === null) {
                 $this->addFlash('error', $this->t('Select at least one item to translate.'));
 
-                return $this->redirect($request->headers->get('referer') ?: $this->generateUrl('admin_products_index'));
+                // nosemgrep: symfony-non-literal-redirect -- sameSiteReferer() only returns pages of this back office
+                return $this->redirect($this->sameSiteReferer($request) ?? $this->generateUrl('admin_products_index'));
             }
 
             return $this->redirectToRoute('supertext_translate', ['type' => $selection[0], 'ids' => implode(',', $selection[1])]);
@@ -194,6 +195,7 @@ class TranslateController extends FrameworkBundleAdminController
         if (!self::canEdit(EntityTypes::get($type)['tab'])) {
             $this->addFlash('error', $this->t('You are not allowed to edit this item.'));
 
+            // nosemgrep: symfony-non-literal-redirect -- $back is generated from this module's own route
             return $this->redirect($back);
         }
 
@@ -205,6 +207,7 @@ class TranslateController extends FrameworkBundleAdminController
         } catch (FileExchangeException $e) {
             $this->addFlash('error', $this->fileError($e->errorCode, $e->parameters));
 
+            // nosemgrep: symfony-non-literal-redirect -- $back is generated from this module's own route
             return $this->redirect($back);
         }
 
@@ -249,6 +252,7 @@ class TranslateController extends FrameworkBundleAdminController
         } finally {
             // Nothing is kept: PHP removes the temporary upload at the end of the request anyway.
             if ($upload->isValid() && is_file($upload->getPathname())) {
+                // nosemgrep: unlink-use -- removes PHP's own temporary upload file, not a path from input
                 @unlink($upload->getPathname());
             }
         }
@@ -341,5 +345,14 @@ class TranslateController extends FrameworkBundleAdminController
     private function t(string $text, array $parameters = []): string
     {
         return \Context::getContext()->getTranslator()->trans($text, $parameters, 'Modules.Supertext.Admin');
+    }
+
+    /** The Referer if it is a page of this back office (same scheme and host), else null: never redirect elsewhere. */
+    private function sameSiteReferer(Request $request): ?string
+    {
+        $referer = (string) $request->headers->get('referer', '');
+        $origin  = $request->getSchemeAndHttpHost() . '/';
+
+        return $referer !== '' && str_starts_with($referer, $origin) ? $referer : null;
     }
 }

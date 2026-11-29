@@ -50,6 +50,7 @@ class SupertextPingModuleFrontController extends ModuleFrontController
             }
         }
 
+        // nosemgrep: echoed-request -- Plugin Health's JSON answer with its own Content-Type and nosniff; the challenge is validated there
         echo $ping->body;
         exit;
     }

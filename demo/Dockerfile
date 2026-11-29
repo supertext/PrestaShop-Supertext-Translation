@@ -19,5 +19,7 @@ RUN chmod +x /usr/local/bin/supertext-demo-entrypoint \
  # Railway's healthcheck: PrestaShop's own pages redirect to the HTTPS domain, a static file doesn't.
  && echo ok > /var/www/html/health && chown www-data:www-data /var/www/html/health
 
+# nosemgrep: missing-user-entrypoint -- demo image: Apache starts as root to bind the port and runs PHP as www-data
 ENTRYPOINT ["supertext-demo-entrypoint"]
+# nosemgrep: missing-user -- demo image: Apache starts as root to bind the port and runs PHP as www-data
 CMD ["apache2-foreground"]
