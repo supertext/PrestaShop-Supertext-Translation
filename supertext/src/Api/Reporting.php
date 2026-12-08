@@ -21,7 +21,7 @@ use Supertext\PrestaShop\Sdk\V1\Protocol;
 
 /**
  * Version reports to the Supertext Commando Center, the automatic API key check and the ping
- * (Commando-Center-Supertext-Translation → docs/DEVELOPER.md → Report protocol). The protocol is
+ * (PluginHealth-Supertext-Translation → docs/DEVELOPER.md → Report protocol). The protocol is
  * Supertext Plugin Health's InstallationReporter (supertext/lib/supertext-plugin-health), the key
  * check the SDK's Client::checkApiKey(); this class only loads the reporter's state, runs one action
  * and stores the new state. Nothing here ever throws: reporting must never break a save or a translation.
