@@ -1,5 +1,7 @@
 # Supertext Translation for PrestaShop
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17910/badge)](https://www.bestpractices.dev/projects/17910)
+
 Translate PrestaShop products, categories and CMS pages into your shop's other languages with **Supertext AI**, straight from the back-office lists.
 
 ![Demo: an editor ticks the product Dark chocolate praline box in Catalog → Products, chooses Translate with Supertext in the bulk actions, translates it into German and French and opens the German version of the product](docs/images/demo.gif)
@@ -114,6 +116,8 @@ Supertext offers AI and professional translation plugins for these systems:
 ## Support
 
 Questions, problems or ideas? Use the [Supertext support form](https://integrations.supertext.com/en/support?platform=prestashop): describe what happened and you get an answer by email, in your language. Requests are tracked as issues in this repository, without your name and email address. Developers are welcome to open issues and pull requests here directly. Security issues: see [SECURITY.md](SECURITY.md).
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
