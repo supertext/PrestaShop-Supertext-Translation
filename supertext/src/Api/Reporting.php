@@ -32,6 +32,8 @@ final class Reporting
 {
     /** The module's GitHub repository name, as the center expects it. */
     public const PLUGIN_NAME = 'PrestaShop-Supertext-Translation';
+    /** The plugin's slug for Supertext Plugin Health: its GitHub repository name in lower case (integrations-demo-assets → DEMOS.md). */
+    public const PLUGIN_SLUG = 'prestashop-supertext-translation';
 
     public const SYSTEM_NAME = 'PrestaShop';
 
@@ -91,7 +93,7 @@ final class Reporting
     /** The answer of the public ping endpoint (status, headers and body as Plugin Health returns them). */
     public static function ping(?string $challenge, bool $enabled): PingResponse
     {
-        return InstallationReporter::pingResponse($challenge, self::PLUGIN_NAME, $enabled);
+        return InstallationReporter::pingResponse($challenge, self::PLUGIN_SLUG, $enabled);
     }
 
     /** After the settings were saved: checks the key, reports `installed` or `settings_saved`. */
@@ -155,7 +157,7 @@ final class Reporting
         return new InstallationReporter(
             enabled: $this->enabled && $this->siteUrl !== null,
             siteUrl: $this->siteUrl ?? '',
-            pluginName: self::PLUGIN_NAME,
+            pluginName: self::PLUGIN_SLUG,
             pluginVersion: $this->pluginVersion,
             systemName: self::SYSTEM_NAME,
             keyChecker: new CallableKeyChecker(

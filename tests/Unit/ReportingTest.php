@@ -75,7 +75,7 @@ final class ReportingTest extends TestCase
 
         $report = $this->reports()[0];
         self::assertSame('https://shop.example.ch/', $report['site_url']);
-        self::assertSame(['name' => 'PrestaShop-Supertext-Translation', 'version' => '1.0.0'], $report['plugin']);
+        self::assertSame(['name' => 'prestashop-supertext-translation', 'version' => '1.0.0'], $report['plugin']);
         self::assertSame(['name' => 'PrestaShop', 'version' => '9.0.1'], $report['system']);
         self::assertSame('PHP', $report['runtime']['name']);
         self::assertSame(Supertext::SDK_VERSION, $report['sdk_version']);
@@ -191,7 +191,7 @@ final class ReportingTest extends TestCase
         $ok = Reporting::ping('abcdefghijklmnop_1234', true);
         self::assertSame(200, $ok->status);
         self::assertSame(['Content-Type' => 'application/json', 'Cache-Control' => 'no-store'], $ok->headers);
-        self::assertSame('{"ok":true,"plugin":"PrestaShop-Supertext-Translation","challenge":"abcdefghijklmnop_1234"}', $ok->body);
+        self::assertSame('{"ok":true,"plugin":"prestashop-supertext-translation","challenge":"abcdefghijklmnop_1234"}', $ok->body);
 
         self::assertSame(400, Reporting::ping('<script>', true)->status);
         self::assertSame(400, Reporting::ping(null, true)->status);

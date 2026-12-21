@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+### Changed
+
+- Version reports and the ping answer name the plugin by its slug, `prestashop-supertext-translation`: the GitHub repository name in lower case, the identifier Supertext uses for it everywhere (admin plane, platform-api, Plugin Health). It sent `PrestaShop-Supertext-Translation` before; Plugin Health maps the old name, so the installation keeps its history. Requests to the Supertext API keep their User-Agent.
+
 ### Security
 
 - The *Translate with Supertext* page needs at least view access to the item's back-office tab (products, categories, CMS pages, …); before, any signed-in employee could open it and see the items' names.

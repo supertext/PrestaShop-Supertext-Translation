@@ -132,10 +132,10 @@ jobs:
         run: |
           reports=$(curl -fsS http://127.0.0.1:8765/reports)
           echo "$reports"
-          echo "$reports" | jq -e 'map(select(.event == "installed" and .plugin.name == "PrestaShop-Supertext-Translation" and .system.name == "PrestaShop" and .api_key_check.status == "ok" and (.callback.url | endswith("index.php?fc=module&module=supertext&controller=ping")))) | length == 1'
+          echo "$reports" | jq -e 'map(select(.event == "installed" and .plugin.name == "prestashop-supertext-translation" and .system.name == "PrestaShop" and .api_key_check.status == "ok" and (.callback.url | endswith("index.php?fc=module&module=supertext&controller=ping")))) | length == 1'
           if grep -qF 'ci-key' <<< "$reports"; then echo "API key in a report" >&2; exit 1; fi
           ping=$(curl -sS -D headers.txt 'http://localhost/index.php?fc=module&module=supertext&controller=ping&challenge=ci-challenge-0123456789')
-          test "$ping" = '{"ok":true,"plugin":"PrestaShop-Supertext-Translation","challenge":"ci-challenge-0123456789"}'
+          test "$ping" = '{"ok":true,"plugin":"prestashop-supertext-translation","challenge":"ci-challenge-0123456789"}'
           grep -qi '^cache-control: no-store' headers.txt
           test "$(curl -s -o /dev/null -w '%{http_code}' 'http://localhost/index.php?fc=module&module=supertext&controller=ping&challenge=bad')" = 400
       - if: failure()
