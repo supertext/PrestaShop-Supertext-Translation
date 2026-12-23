@@ -120,14 +120,15 @@ jobs:
           fr=$(q "SELECT id_lang FROM ps_lang WHERE iso_code='fr'")
           test "$(q "SELECT name FROM ps_product_lang WHERE id_product=$product AND id_lang=$de")" = "Pralinenbox mit dunkler Schokolade"
           test "$(q "SELECT link_rewrite FROM ps_product_lang WHERE id_product=$product AND id_lang=$de")" = "pralinenbox-mit-dunkler-schokolade"
-          q "SELECT description FROM ps_product_lang WHERE id_product=$product AND id_lang=$de" | grep -q '<strong>Berner</strong>'
+          grep -q '<strong>Berner</strong>' <<< "$(q "SELECT description FROM ps_product_lang WHERE id_product=$product AND id_lang=$de")"
           test "$(q "SELECT name FROM ps_category_lang WHERE id_category=$category AND id_lang=$de")" = "Schweizer Schokolade"
           test "$(q "SELECT meta_title FROM ps_cms_lang WHERE id_cms=$page AND id_lang=$fr")" = "Livraison et retours"
           test "$(q "SELECT COUNT(*) FROM ps_employee")" = "2"
       - name: Second run skips existing translations
         run: |
           product=$(docker exec db mariadb -uroot -padmin prestashop -N -e "SELECT id_product FROM ps_product WHERE reference='ST-DEMO-PRALINES'")
-          docker exec ps runuser -u www-data --preserve-environment -- php /var/www/html/bin/console supertext:translate product "$product" | grep -c skipped | grep -q 3
+          out=$(docker exec ps runuser -u www-data --preserve-environment -- php /var/www/html/bin/console supertext:translate product "$product")
+          grep -q 3 <<< "$(grep -c skipped <<< "$out")"
       - name: Commando Center (version report to the stand-in, public ping)
         run: |
           reports=$(curl -fsS http://127.0.0.1:8765/reports)

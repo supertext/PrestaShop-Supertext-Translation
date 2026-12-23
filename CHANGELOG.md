@@ -7,6 +7,8 @@ All notable changes to this project are documented here.
 ### Changed
 
 - Version reports and the ping answer name the plugin by its slug, `prestashop-supertext-translation`: the GitHub repository name in lower case, the identifier Supertext uses for it everywhere (admin plane, platform-api, Plugin Health). It sent `PrestaShop-Supertext-Translation` before; Plugin Health maps the old name, so the installation keeps its history. Requests to the Supertext API keep their User-Agent.
+- Bundled Supertext SDK updated from 0.7.0 to 0.8.3: a reviewed translation file whose links or images use the item's own addresses is imported in full (the HTML import accepts an address exactly as it is in the current source). The SDK's API v2 classes come along unused.
+- Tested with PrestaShop 9.2.2 (PHP 8.5.14): the demo now runs it (was 9.2.1).
 
 ### Security
 
